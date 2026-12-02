@@ -17,7 +17,7 @@ Target users include organizations that use both CrowdStrike IDP and ServiceNow 
 ### Prerequisites
 - Active CrowdStrike subscription with Identity Protection module
 - ServiceNow instance with CMDB implementation
-- Service account with appropriate permissions for both platforms
+- Service account with appropriate permissions for both platforms (see [ServiceNow service account](#servicenow-service-account))
 - Object GUIDs for Active Directory users and machines must be available in CMDB
 
 ### Installation Steps
@@ -53,6 +53,11 @@ Authorization artifact configures all required scopes for the app to interact wi
 The ServiceNow CMDB Table API spec is implemented as an API Integration artifact. It uses basic authorization for accessing the ServiceNow API, which can be customized during app installation to match customer environments.
 
 ![ServiceNow Settings](servicenowSettings2.png)
+
+#### ServiceNow service account
+The API integration uses Basic Authentication, so create a dedicated ServiceNow user for it rather than using `admin` or another account people log in with. Recent ServiceNow releases block Basic Authentication API calls from users who can log in to the UI, even when the password is correct. Check **Web service access only** on the user record so ServiceNow accepts its API calls, then give it read access to your CMDB access table.
+
+Installation doesn't test these credentials, so a blocked or under-privileged account installs without errors. The problem shows up when the synchronizer workflow runs: the Table API call fails with a 401 if Basic Authentication is blocked, or a 403 if the account can't read the table. If you see `denied basic-auth API call for interactive-login user` in the ServiceNow system log, the account needs **Web service access only**, or a ServiceNow admin can grant it the `snc_basic_auth_api_access` role.
 
 #### Collection
 The application maintains synchronization state by storing checkpoint details after each sync operation. These checkpoints include the last sync time and the last updated timestamp of the most recently processed record. During subsequent synchronizations, only records updated since the checkpointed time are processed, ensuring efficient operation.
