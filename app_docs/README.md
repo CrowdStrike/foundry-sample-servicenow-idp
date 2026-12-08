@@ -15,10 +15,12 @@ Target users include organizations that use both CrowdStrike IDP and ServiceNow 
 
 ## 3. Installation Guide
 ### Prerequisites
-- Active CrowdStrike subscription with Identity Protection module
-- ServiceNow instance with CMDB implementation
-- Service account with appropriate permissions for both platforms (see [ServiceNow service account](#servicenow-service-account))
-- Object GUIDs for Active Directory users and machines must be available in CMDB
+- **Falcon Foundry, Falcon Insight, Falcon Next-Gen SIEM, or Charlotte Agentic SOAR.** Any one of these [lets you install Falcon Foundry apps](https://docs.crowdstrike.com/access?ft:originId=y3b1305d). The base [execution entitlement tier](https://docs.crowdstrike.com/access?ft:originId=oe5fed33) includes 10,000 action executions a month.
+- **Falcon Identity Protection.** The app creates, updates, and deletes Identity Protection policy rules.
+- **Falcon Next-Gen SIEM.** The synchronizer workflow writes its results to a log repository you search from Falcon Next-Gen SIEM.
+- **ServiceNow instance with CMDB.** You enter the instance URL and service account credentials at install time. The account needs read access to your CMDB access table (see [ServiceNow service account](#servicenow-service-account)), and object GUIDs for Active Directory users and machines must be available in CMDB.
+- **Scopes.** The app asks for `identity-policy-rules:read` and `identity-policy-rules:write` to look up, create, update, and delete Identity Protection policy rules, plus `identity-entities:read` and `identity-graphql:write` for Identity Protection entity data.
+- **Roles.** Installing needs App User, App Developer, or Falcon Administrator. The app defines no roles of its own, so anyone in your CID can use it once it's installed.
 
 ### Installation Steps
 1. Deploy the application through CrowdStrike Foundry
